@@ -8,4 +8,4 @@ categories = ["algorithms", "mathematics", "science"]
 license = "MIT AND Minpack"
 
 [dependencies]
-thiserror = "2.0.17"
+thiserror = "^2"

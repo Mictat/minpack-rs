@@ -2,6 +2,10 @@
 name = "minpack-rs"
 version = "0.1.0"
 edition = "2024"
+authors = ["Michael Tatham"]
+keywords = ["minpack", "optimisation"]
+categories = ["algorithms", "mathematics", "science"]
+license = "MIT AND Minpack"
 
 [dependencies]
 thiserror = "2.0.17"

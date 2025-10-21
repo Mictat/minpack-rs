@@ -3,7 +3,9 @@ Simple wrapper for minpack ([cminpack](https://github.com/devernay/cminpack) in 
 ```
 Warning: This crate is inherently unsafe.
 ```
-The confusing part (for me at least) was the callback function (I'm unfamilar with both Fortran and C, so perhaps thats why it seems weird). To handle the callback, we basically pass in a function wrapper (`f_wrapper`) and an evaluation function (`p`) as pointers. The function wrapper respects the required cminpack function signature, although it ignores `iflag` control semantics. Internally, it handles the pointer logic, representing information (the evaluation callback `p`, the readonly input `x`, and the mutable evaluation result `fvec`) as rust-natives and then calls the evaluation function (`p(&x,&mut fvec)->i32`). Note that the i32 result is also a control feature (see function docstring).
+
+## Ceres
+Check out the [Ceres Solver](http://ceres-solver.org/). Its a more powerful library, but [rust bindings](https://github.com/light-curve/ceres-solver-rs) dont seem to easily work on windows at time of creating this crate. I'm sure theres a workaround.
 
 ## Build/Install/Setup Process (Windows)
 This is what I had to do to get this setup on a windows machine. Might be useful for reference.
@@ -15,6 +17,9 @@ This is what I had to do to get this setup on a windows machine. Might be useful
 6. `Cargo build`
 
 Should now be able to build.
+
+## Notes on Implementation
+The confusing part (for me at least) was the callback function (I'm unfamilar with both Fortran and C, so perhaps thats why it seems weird). To handle the callback, we basically pass in a function wrapper (`f_wrapper`) and an evaluation function (`p`) as pointers. The function wrapper respects the required cminpack function signature, although it ignores `iflag` control semantics. Internally, it handles the pointer logic, representing information (the evaluation callback `p`, the readonly input `x`, and the mutable evaluation result `fvec`) as rust-natives and then calls the evaluation function (`p(&x,&mut fvec)->i32`). Note that the i32 result is also a control feature (see function docstring).
 
 ## [Dependency](./dep/README.MD)
 

@@ -1,5 +1,5 @@
 #[allow(non_camel_case_types, dead_code)]
 mod cminpack_bindings;
-mod hybrd;
+mod hybrd_wrap;
 
-pub use hybrd::hybrd;
+pub use hybrd_wrap::hybrd;
